@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ELIXIR Perfume</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <style>/* NAVBAR CONTAINER */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+
+background:linear-gradient(to right, white, grey, black);
+
+position:relative;
+z-index:1000;
+}
+
+/* NAV LINKS DESKTOP */
+.nav-links{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+/* LINKS STYLE */
+.nav-links a{
+color:white;
+text-decoration:none;
+cursor:pointer;
+font-size:15px;
+}
+
+.nav-links a:hover{
+opacity:0.7;
+}
+
+/* HAMBURGER BUTTON */
+.menu-toggle{
+display:none;
+font-size:26px;
+cursor:pointer;
+color:white;
+}
+
+/* MOBILE STYLE */
+@media(max-width:768px){
+
+.menu-toggle{
+display:block;
+}
+
+/* dropdown menu */
+.nav-links{
+
+position:absolute;
+
+top:65px;
+right:10px;
+
+background:#111;
+
+flex-direction:column;
+
+align-items:flex-start;
+
+width:220px;
+
+padding:18px;
+
+border-radius:10px;
+
+box-shadow:0 0 15px rgba(0,0,0,0.6);
+
+/* hidden by default */
+display:none;
+}
+
+/* show menu */
+.nav-links.active{
+display:flex;
+}
+
+/* spacing */
+.nav-links a{
+margin:8px 0;
+font-size:16px;
+}
+
+}
+
+.modal{
+    display:none;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.85);
+
+    justify-content:center;
+    align-items:center;
+
+    padding:15px;
+
+    z-index:9;
+}
+
+/* CENTER BOX */
+.modal-content {
+    animation: pop 0.25s ease;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #222;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+}
+
+/* BLACK BACKGROUND */
+body {
+    transition: background 0.4s ease;
+    margin: 0;
+    background: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* WAVE CONTAINER */
+.wave-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* responsive height */
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* SVG RESPONSIVE */
+.wave-bg svg {
+    width: 200%;
+    height: 100%;
+}
+
+/* WAVE STYLE */
+.wave-line {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+
+    /* Glow */
+    filter: drop-shadow(0 0 6px #ffffff)
+            drop-shadow(0 0 12px #ffffff);
+
+    animation: waveMove linear infinite;
+}
+
+/* Different speeds */
+.w1 { animation-duration: 20s; opacity: 0.4; }
+.w2 { animation-duration: 14s; opacity: 0.6; }
+.w3 { animation-duration: 10s; opacity: 1; }
+
+/* Smooth loop */
+@keyframes waveMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* KEEP CONTENT ABOVE */
+body > *:not(.wave-bg):not(.modal):not(.menu-toggle) {
+    position: relative;
+    z-index: 2;
+}
+
+/* MOBILE FIX */
+@media (max-width: 600px) {
+    .wave-bg svg {
+        width: 300%; /* smoother on small screens */
+    }
+
+    .wave-line {
+        stroke-width: 1.5;
+    }
+}
+/* Navbar */
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    background-image:linear-gradient(to right, white,grey,black,black,black);
+    padding:15px;
+
+}
+
+.nav-links a { color:white; margin:10px; text-decoration:none; cursor:pointer; }
+
+.search {
+    text-align: center;
+    padding: 10px;
+}
+
+input {
+    width: 90%;
+    max-width: 400px;
+    padding: 10px;
+}
+
+/* Filters */
+.filters {
+    text-align: center;
+    margin: 10px;
+}
+
+.filters button {
+    margin: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+/* Cards */
+.container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.card { 
+    background:#222;
+    padding:10px;
+    border-radius:10px; 
+    text-align:center;
+}
+
+.card img { 
+    width:100%; 
+}
+
+.card:hover{
+    background-color: #435a55;
+}
+
+.modal-content input, .modal-content select{
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+}
+
+#checkoutItems{
+    max-height:150px;
+    overflow-y:auto;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+hr{
+    border:0;
+    border-top:1px solid #444;
+    margin:15px 0;
+}
+/* CHECKOUT BOX */
+.checkout-box{
+    width:95%;
+    max-width:420px;
+    max-height:90vh;
+
+    overflow-y:auto;
+}
+
+/* INPUT STYLE */
+.modal-content input,
+.modal-content select{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+
+    border-radius:8px;
+    border:none;
+
+    font-size:16px;
+}
+
+/* ORDER SUMMARY SCROLL */
+#checkoutItems{
+    max-height:150px;
+    overflow-y:auto;
+
+    font-size:14px;
+    padding-right:5px;
+}
+
+/* BUTTON LAYOUT */
+.checkout-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+/* BUTTON STYLE */
+.primary-btn{
+    flex:1;
+    background:#00c896;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.cancel-btn{
+    flex:1;
+    background:#444;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+}
+
+/* MOBILE OPTIMIZATION */
+@media(max-width:600px){
+
+    .modal-content{
+        width:95%;
+        padding:18px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+
+    h3{
+        font-size:16px;
+    }
+
+    #checkoutItems{
+        max-height:120px;
+    }
+
+}</style>
+    <body>
+        <div class="wave-bg">
+<svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+
+  <!-- Wave 1 -->
+  <path class="wave-line w1"
+    d="M0,160 C480,260 960,60 1440,160"
+  />
+
+  <!-- Wave 2 -->
+  <path class="wave-line w2"
+    d="M0,180 C400,80 1000,300 1440,180"
+  />
+
+  <!-- Wave 3 -->
+  <path class="wave-line w3"
+    d="M0,200 C300,300 1100,100 1440,200"
+  />
+
+</svg>
+</div>
+        <div class="navbar">
+<div class="logo">
+<a href="index.html">
+<img src="ELIXIR FINAL LOGO.png" height="60px">
+</a>
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">
+☰
+</div>
+
+<div class="nav-links" id="navLinks">
+
+<a href="Homepage.html">Home</a>
+
+<a href="shop.html">Shop</a>
+
+<a href="#contact">Contact</a>
+
+<span id="userDisplay"></span>
+
+<a onclick="openLogin()" id="loginBtn">Log-in</a>
+
+<a onclick="openCart()">
+Cart (<span id="cartCount">0</span>)
+</a>
+
+</div>
+
+</div>
+        
+
+<!-- Search -->
+<div class="search">
+    <input type="text" id="searchInput" placeholder="Search...">
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <button onclick="filterCategory('all')">All</button>
+    <button onclick="filterCategory('men')">Men</button>
+    <button onclick="filterCategory('women')">Women</button>
+    <button onclick="filterCategory('kids')">Kids</button>
+</div>
+
+<!-- MEN -->
+<div class="section" id="men">
+    <h2 style="text-align: center;">ELIXIR Men</h2>
+    <div class="container">
+        <div class="card" data-category="men">
+            <img src="BLEU ELIXIR EAU DE PARFUM.png">
+            <p>BLEU ELIXIR EAU DE PARFUM - ₱[PLACEHOLDER] for 100ml</p>
+            <button onclick="addToCart('BLEU ELIXIR EAU DE PARFUM - 100ml', 1259)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="men">
+            <img src="ELIXIR Raw Midnight.png">
+            <p>ELIXIR RAW MIDNIGHT - ₱[PLACEHOLDER] for 100ml</p>
+            <button onclick="addToCart('ELIXIR RAW MIDNIGHT - 100ml', 1259)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="men">
+            <img src="ELIXIR MAGNE KARMA.png">
+            <p>ELIXIR MAGNE KARMA - ₱[PLACEHOLDER] for 100ml</p>
+            <button onclick="addToCart('ELIXIR MAGNE KARMA - 100ml', 1259)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="men">
+            <img src="ELIXIR DE ROMA.png">
+            <P><BR><BR></BR></BR></P>
+            <p>ELIXIR DE ROMA - ₱[PLACEHOLDER] for 100ml</p>
+            <button onclick="addToCart('ELIXIR DE ROMA - 100ml', 1259)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- WOMEN -->
+<div class="section" id="women">
+    <h2 style="text-align: center;">ELIXIR Women</h2>
+    <div class="container">
+        <div class="card" data-category="women">
+            <img src="ELIXIR de Lumiere.png">
+            <p>ELIXIR de Lumiere - ₱3,895 for 100ml</p>
+            <button onclick="addToCart('ELIXIR de Lumiere - 100ml',6895  )">Add to Cart</button>
+        </div>
+        <div class="card" data-category="women">
+            <img src="ELIXIR Fleur de Jardin.png">
+            <p>Elixir Fleur de Jardin - ₱4,295 for 100ml</p>
+            <button onclick="addToCart('Elixir Fleur de Jardin - 100ml', 6295)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="women">
+            <img src="Elixir Nuit d'Amour.png">
+            <p>Elixir Nuit d'Amour - ₱4,595 for 100ml</p>
+            <button onclick="addToCart('Elixir Nuit d Amour - 100ml',7595)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- KIDS -->
+<div class="section" id="kids">
+    <h2 style="text-align: center;">ELIXIR Youth</h2>
+    <div class="container">
+        <div class="card" data-category="kids">
+            <img src="ELIXIR Sweet Dreams.png">
+            <p>ELIXIR Sweet Dream - ₱1,279 for 100ml</p>
+            <button onclick="addToCart('ELIXIR Sweet Dream - 100ml', 1279)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="kids">
+            <img src="ELIXIR Sunshine Glow.png">
+            <p>ELIXIR Sunshine Glow - ₱1,299 for 100ml</p>
+            <button onclick="addToCart('ELIXIR Sunshine Glow - 100ml', 1299)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="kids">
+            <img src="ELIXIR Berry Pop.png">
+            <p>ELIXIR Berry Pop - ₱1,259 for 100ml</p>
+            <button onclick="addToCart('ELIXIR Berry Pop - 100ml', 1259)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h2>Login</h2>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+<button onclick="closeLogin()">Cancel</button>
+
+</div>
+</div>
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <h2>Cart</h2>
+        <div id="cartItems"></div>
+        <h3>Total: ₱<span id="total">0</span></h3>
+        <button onclick="checkout()">Checkout</button>
+        <button onclick="closeCart()">Close</button>
+    </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-content checkout-box">
+
+<h2>Checkout</h2>
+
+<h3>Order Summary</h3>
+<div id="checkoutItems"></div>
+
+<h3>Total: ₱<span id="checkoutTotal">0</span></h3>
+
+<hr>
+
+<input placeholder="Full Name" id="name">
+<!-- ADDRESS -->
+
+<select id="region">
+<option value="">Select Region</option>
+
+<option value="NCR">NCR (Metro Manila)</option>
+<option value="Region I">Region I - Ilocos</option>
+<option value="Region II">Region II - Cagayan Valley</option>
+<option value="Region III">Region III - Central Luzon</option>
+<option value="Region IV-A">Region IV-A - CALABARZON</option>
+<option value="Region IV-B">Region IV-B - MIMAROPA</option>
+<option value="Region V">Region V - Bicol</option>
+
+</select>
+
+<input placeholder="City / Municipality" id="city">
+
+<input placeholder="Barangay" id="barangay">
+
+<input placeholder="Street / House No." id="street">
+<input placeholder="Phone Number" id="phone">
+
+<select id="payment">
+<option value="">Select Payment Method</option>
+<option value="gcash">GCash</option>
+<option value="cod">Cash on Delivery</option>
+</select>
+
+<div id="gcashBox" style="display:none;">
+<input placeholder="GCash Number (09XXXXXXXXX)" id="gcashNumber">
+</div>
+
+<div class="checkout-buttons">
+
+<button onclick="placeOrder()" class="primary-btn">
+Place Order
+</button>
+
+<button onclick="closeCheckout()" class="cancel-btn">
+Cancel
+</button>
+
+</div>
+
+</div>
+</div>
+<footer style="background:#111;padding:20px;text-align:center" id="contact">
+<div style="padding:40px;text-align:center">
+
+<h2>Contact Us</h2>
+
+<p>Email: elixir@email.com</p>
+<p>Phone: 0912-345-6789</p>
+<h1><br></h1>
+<p>© 2026 ELIXIR Perfume</p>
+<p>Your Everyday Confidence</p>
+
+</footer>
+</div>
+        <script>let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let user = localStorage.getItem("user");
+
+function updateUserUI() {
+    const display = document.getElementById("userDisplay");
+    const loginBtn = document.getElementById("loginBtn");
+
+    if(user){
+        display.innerHTML = `
+        Hi, ${user}<br>
+        <a onclick="logout()">Log-out</a>`;
+        loginBtn.style.display = "none";
+    } else {
+        display.innerHTML = "";
+        loginBtn.style.display = "block";
+    }
+}
+
+const display =
+document.getElementById("userDisplay");
+
+const loginBtn =
+document.getElementById("loginBtn");
+
+if(user){
+
+display.innerHTML =
+`Hi, ${user}
+<br>
+<a onclick="logout()">Log-out</a>`;
+
+loginBtn.style.display="none";
+
+}else{
+
+display.innerHTML="";
+loginBtn.style.display="block";
+
+}
+
+
+/* LOGIN MODAL */
+function openLogin(){
+    document.getElementById("loginModal").style.display="block";
+}
+
+function checkout(){
+
+    if(!user){
+        alert("Please login first");
+        openLogin();
+        return;
+}
+    
+    if(cart.length===0){
+    alert("Cart is empty");
+    return;
+}
+
+    document.getElementById("checkoutModal").style.display="block";
+
+    let box = document.getElementById("checkoutItems");
+    let total = 0;
+
+    box.innerHTML="";
+
+    cart.forEach(item=>{
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+
+        box.innerHTML += `
+        <p>
+        ${item.name}<br>
+        ₱${item.price} x ${item.qty}
+        = ₱${subtotal}
+        </p>
+        `;
+    });
+
+    document.getElementById("checkoutTotal").innerText = total;    
+}
+
+/* LOGIN (now backend-ready) */
+async function login() {
+    let u = username.value;
+    let p = password.value;
+
+    if(!u || !p){
+        alert("Fill all fields!");
+        return;
+    }
+
+    // TEMP (replace with backend later)
+    let saved = JSON.parse(localStorage.getItem("account"));
+
+    if(saved && saved.username === u && saved.password === p){
+        localStorage.setItem("user", u);
+        user = u;
+        alert("Logged in!");
+        closeLogin();
+        updateUserUI();
+    } else {
+        alert("Invalid login");
+    }
+}
+/* REGISTER */
+function register() {
+    let u = username.value;
+    let p = password.value;
+
+    if(!u || !p){
+        alert("Fill all fields!");
+        return;
+    }
+
+    localStorage.setItem("account", JSON.stringify({username:u,password:p}));
+    alert("Registered!");
+}
+
+/* LOGOUT */
+function logout(){
+    localStorage.removeItem("user");
+    user = null;
+    updateUserUI();
+}
+
+/* INIT */
+updateUserUI();
+/* Search */
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let filter = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(filter) ? "block" : "none";
+    });
+});
+
+function filterCategory(category){
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let cat = card.getAttribute("data-category");
+
+        if(category==="all" || cat===category){
+            card.style.display="block";
+        }
+        else{
+            card.style.display="none";
+        }
+    });
+
+    /* THEME COLORS */
+    let waveColor = "#ffffff";
+
+    if(category==="men"){
+        waveColor = "#4da6ff";    
+    }
+
+    if(category==="women"){
+        waveColor = "#ff66b2";
+    }
+
+    if(category==="kids"){
+        waveColor = "#ffd84d";    
+    }
+
+    /* APPLY COLORS */
+    document.querySelectorAll(".wave-line").forEach(wave=>{
+        wave.style.stroke = waveColor;
+
+        wave.style.filter =
+            `drop-shadow(0 0 6px ${waveColor})
+             drop-shadow(0 0 12px ${waveColor})`;
+    });
+}
+/* Mobile menu */
+function toggleMenu(){
+document.getElementById("navLinks")
+.classList.toggle("active");
+}
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href"))
+            .scrollIntoView({ behavior: "smooth" });
+    });
+});
+
+
+/* CART SYSTEM */
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.qty++;
+    } else {
+        cart.push({name, price, qty:1});
+    }
+
+    saveCart();
+    updateCartUI();
+}
+
+function updateCartUI() {
+    document.getElementById("cartCount").innerText =
+    cart.reduce((sum,item)=> sum + item.qty, 0);
+    let items = document.getElementById("cartItems");
+    items.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item,index)=>{
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+
+        items.innerHTML += `
+        <p>${item.name} - ₱${item.price} x ${item.qty} = ₱${subtotal}
+        <button onclick="changeQty(${index},1)">+</button>
+        <button onclick="changeQty(${index},-1)">-</button>
+        </p>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function changeQty(i,change){
+    cart[i].qty += change;
+
+    if(cart[i].qty <= 0){
+        cart.splice(i,1);
+    }
+
+    saveCart();
+    updateCartUI();
+}
+
+function openCart(){
+    document.getElementById("cartModal").style.display="block";
+    updateCartUI();
+}
+
+function closeLogin(){
+    document.getElementById("loginModal").style.display="none";
+}
+function closeCart(){
+    document.getElementById("cartModal").style.display="none";
+}
+function closeCheckout(){
+    document.getElementById("checkoutModal").style.display="none";
+}
+function placeOrder(){
+
+    let name = document.getElementById("name").value.trim();
+    let region = document.getElementById("region").value;
+    let city = document.getElementById("city").value.trim();
+    let barangay = document.getElementById("barangay").value.trim();
+    let street = document.getElementById("street").value.trim();
+
+    let phone = document.getElementById("phone").value.trim();
+    let payment = document.getElementById("payment").value;
+    let gcash = document.getElementById("gcashNumber").value.trim();
+
+    if(!name || !region || !city || !barangay || !street || !phone || !payment){
+        alert("Please complete all fields");
+        return;
+    }
+
+    if(payment === "gcash" && !gcash){
+        alert("Enter Gcash number");
+        return;
+    }
+
+    let fullAddress =
+        street + ", " +
+        barangay + ", " +
+        city + ", " +
+        region;
+
+    alert(
+        "Order successful!\n\n" +
+        "Customer: " + name +
+        "\nAddress: " + fullAddress +
+        "\nPayment: " + payment.toUpperCase()
+    );
+
+    // clear form AFTER success
+    document.getElementById("name").value="";
+    document.getElementById("region").value="";
+    document.getElementById("city").value="";
+    document.getElementById("barangay").value="";
+    document.getElementById("street").value="";
+    document.getElementById("phone").value="";
+    document.getElementById("payment").value="";
+    document.getElementById("gcashNumber").value="";
+    document.getElementById("gcashBox").style.display="none";
+
+    cart = [];
+    saveCart();
+    updateCartUI();
+
+    document.getElementById("checkoutModal").style.display="none";
+}
+
+document.getElementById("payment").addEventListener("change", function(){
+
+    if(this.value==="gcash"){
+        document.getElementById("gcashBox").style.display="block";
+    }
+    else{
+        document.getElementById("gcashBox").style.display="none";
+    }
+
+});
+updateCartUI();
+</script>
+    </body>
+</html>

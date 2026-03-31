@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ELIXIR Perfume</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="wave-bg">
+<svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+
+  <!-- Wave 1 -->
+  <path class="wave-line w1"
+    d="M0,160 C480,260 960,60 1440,160"
+  />
+
+  <!-- Wave 2 -->
+  <path class="wave-line w2"
+    d="M0,180 C400,80 1000,300 1440,180"
+  />
+
+  <!-- Wave 3 -->
+  <path class="wave-line w3"
+    d="M0,200 C300,300 1100,100 1440,200"
+  />
+
+</svg>
+</div>
+        <div class="navbar">
+<div class="logo">
+<a href="Homepage.html">
+<img src="ELIXIR FINAL LOGO.png" height="60px">
+</a>
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">
+☰
+</div>
+
+<div class="nav-links" id="navLinks">
+
+<a href="Homepage.html">Home</a>
+
+<a href="shop.html">Shop</a>
+
+<a href="#contact">Contact</a>
+
+<span id="userDisplay"></span>
+
+<a onclick="openLogin()" id="loginBtn">Log-in</a>
+
+<a onclick="openCart()">
+Cart (<span id="cartCount">0</span>)
+</a>
+
+</div>
+
+</div>
+        
+
+<!-- Search -->
+<div class="search">
+    <input type="text" id="searchInput" placeholder="Search...">
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <button onclick="filterCategory('all')">All</button>
+    <button onclick="filterCategory('men')">Men</button>
+    <button onclick="filterCategory('women')">Women</button>
+    <button onclick="filterCategory('kids')">Kids</button>
+</div>
+
+<!-- MEN -->
+<div class="section" id="men">
+    <h2 style="text-align: center;">ELIXIR Men</h2>
+    <div class="container">
+        <div class="card" data-category="men">
+            <img src="BLEU ELIXIR EAU DE PARFUM.png">
+            <p>BLEU ELIXIR EAU DE PARFUM - ₱2,650 for 100ml</p>
+            <button onclick="addToCart('BLEU ELIXIR EAU DE PARFUM - 100ml', 2506)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="men">
+            <img src="ELIXIR Raw Midnight.png">
+            <p>ELIXIR RAW MIDNIGHT - ₱3,784 for 100ml</p>
+            <button onclick="addToCart('ELIXIR RAW MIDNIGHT - 100ml', 3784)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="men">
+            <img src="ELIXIR MAGNE KARMA.png">
+            <p>ELIXIR MAGNE KARMA - ₱2,487 for 100ml</p>
+            <button onclick="addToCart('ELIXIR MAGNE KARMA - 100ml', 2487)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="men">
+            <img src="ELIXIR DE ROMA.png">
+            <P><BR><BR></BR></BR></P>
+            <p>ELIXIR DE ROMA - ₱1,700 for 100ml</p>
+            <button onclick="addToCart('ELIXIR DE ROMA - 100ml', 1700)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- WOMEN -->
+<div class="section" id="women">
+    <h2 style="text-align: center;">ELIXIR Women</h2>
+    <div class="container">
+        <div class="card" data-category="women">
+            <img src="ELIXIR de Lumiere.png">
+            <p>ELIXIR de Lumiere - ₱2,895 for 100ml</p>
+            <button onclick="addToCart('ELIXIR de Lumiere - 100ml',2895  )">Add to Cart</button>
+        </div>
+        <div class="card" data-category="women">
+            <img src="ELIXIR Fleur de Jardin.png">
+            <p>Elixir Fleur de Jardin - ₱1,295 for 100ml</p>
+            <button onclick="addToCart('Elixir Fleur de Jardin - 100ml', 1295)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="women">
+            <img src="Elixir Nuit d'Amour.png">
+            <p>Elixir Nuit d'Amour - ₱1,595 for 100ml</p>
+            <button onclick="addToCart('Elixir Nuit d Amour - 100ml',1595)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- KIDS -->
+<div class="section" id="kids">
+    <h2 style="text-align: center;">ELIXIR Youth</h2>
+    <div class="container">
+        <div class="card" data-category="kids">
+            <img src="ELIXIR Sweet Dreams.png">
+            <p>ELIXIR Sweet Dream - ₱679 for 100ml</p>
+            <button onclick="addToCart('ELIXIR Sweet Dream - 100ml', 679)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="kids">
+            <img src="ELIXIR Sunshine Glow.png">
+            <p>ELIXIR Sunshine Glow - ₱999 for 100ml</p>
+            <button onclick="addToCart('ELIXIR Sunshine Glow - 100ml', 999)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="kids">
+            <img src="ELIXIR Berry Pop.png">
+            <p>ELIXIR Berry Pop - ₱859 for 100ml</p>
+            <button onclick="addToCart('ELIXIR Berry Pop - 100ml',859)">Add to Cart</button>
+        </div>
+    </div>
+</div>
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h2>Login</h2>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+<button onclick="closeLogin()">Cancel</button>
+
+</div>
+</div>
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <h2>Cart</h2>
+        <div id="cartItems"></div>
+        <h3>Total: ₱<span id="total">0</span></h3>
+        <button onclick="checkout()">Checkout</button>
+        <button onclick="closeCart()">Close</button>
+    </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-content checkout-box">
+
+<h2>Checkout</h2>
+
+<h3>Order Summary</h3>
+<div id="checkoutItems"></div>
+
+<h3>Total: ₱<span id="checkoutTotal">0</span></h3>
+
+<hr>
+
+<input placeholder="Full Name" id="name">
+<!-- ADDRESS -->
+
+<select id="region">
+<option value="">Select Region</option>
+
+<option value="NCR">NCR (Metro Manila)</option>
+<option value="Region I">Region I - Ilocos</option>
+<option value="Region II">Region II - Cagayan Valley</option>
+<option value="Region III">Region III - Central Luzon</option>
+<option value="Region IV-A">Region IV-A - CALABARZON</option>
+<option value="Region IV-B">Region IV-B - MIMAROPA</option>
+<option value="Region V">Region V - Bicol</option>
+
+</select>
+
+<input placeholder="City / Municipality" id="city">
+
+<input placeholder="Barangay" id="barangay">
+
+<input placeholder="Street / House No." id="street">
+<input placeholder="Phone Number" id="phone">
+
+<select id="payment">
+<option value="">Select Payment Method</option>
+<option value="gcash">GCash</option>
+<option value="cod">Cash on Delivery</option>
+<option value="card">Credit / Debit Card</option>
+</select>
+
+<div id="gcashBox" style="display:none;">
+<input placeholder="GCash Number (09XXXXXXXXX)" id="gcashNumber">
+</div>
+
+<div id="cardBox" style="display:none;">
+<input placeholder="Card Number (XXXX XXXX XXXX XXXX)" id="cardNumber">
+<input placeholder="Card Holder Name" id="cardName">
+<input placeholder="Expiry (MM/YY)" id="cardExpiry">
+<input placeholder="CVV" id="cardCVV">
+</div>
+
+<div class="checkout-buttons">
+
+<button onclick="placeOrder()" class="primary-btn">
+Place Order
+</button>
+
+<button onclick="closeCheckout()" class="cancel-btn">
+Cancel
+</button>
+
+</div>
+
+</div>
+</div>
+<footer style="background:#111;padding:20px;text-align:center" id="contact">
+
+<div style="padding:40px;text-align:center">
+<h2>Contact Us</h2>
+<p>Email: elixir@email.com</p>
+<p>Phone: 0912-345-6789</p>
+<br>
+<p>© 2026 ELIXIR Perfume</p>
+<p>Your Everyday Confidence</p>
+</div>
+
+</footer>
+        <script src="script.js"></script>
+    </body>
+</html>
